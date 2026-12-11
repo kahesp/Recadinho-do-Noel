@@ -73,6 +73,7 @@ p{margin:0 0 1em}a{color:inherit}
 .green{background:var(--pine);color:#fff}
 .pulse{animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,193,78,.55)}60%{box-shadow:0 0 0 14px rgba(242,193,78,0)}}
+.wabtn{background:#25D366;color:#fff}
 .ghost{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .trust{font-size:15px;color:#cfe0d5;display:flex;flex-wrap:wrap;gap:4px 16px}
 .trust span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -317,6 +318,7 @@ footer p{margin:4px 0}
    <details><summary>Quais as formas de pagamento?</summary><p>Pix e cartão de crédito, pela Kiwify.</p></details>
    <details><summary>E se eu não gostar?</summary><p>Você tem a garantia de 7 dias da Kiwify. Se algo não ficar como combinado, ajustamos o vídeo.</p></details>
   </div>
+  <div class="center" style="margin-top:28px"><p style="font-weight:700;margin-bottom:12px">Ainda tem alguma dúvida?</p><a class="btn wabtn" id="waFaq" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>Tirar dúvida no WhatsApp</a></div>
  </div>
 </section>
 
@@ -348,7 +350,7 @@ footer p{margin:4px 0}
    ========================================================= */
 const CONFIG = {
   marca: "Vale o Clique",
-  whatsapp: "5500000000000",                 // só números, com 55 + DDD
+  whatsapp: "5511945243252",                 // só números, com 55 + DDD
   prazoUltimoPedido: "2026-12-22T23:59:00-03:00",
   prazoTexto: "22/12",
   planos: {
@@ -374,6 +376,7 @@ const setPrice = (k, n) => {
 setPrice("classico", 1); setPrice("especial", 2);
 
 $("#waFloat").href = wa("Oi! Tenho uma dúvida sobre o vídeo do Papai Noel");
+$("#waFaq").href = wa("Oi! Tenho uma dúvida sobre o vídeo do Papai Noel");
 $("#waKids").href = wa("Oi! Quero o vídeo do Papai Noel para 3 ou mais crianças");
 
 /* só um vídeo toca por vez */
@@ -384,7 +387,7 @@ $$("[data-plano]").forEach(a => a.addEventListener("click", () => {
   const k = a.dataset.plano, v = parseFloat(CONFIG.planos[k].preco.replace(",", "."));
   try { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: k === "especial" ? "Vídeo Especial" : "Vídeo Clássico", value: v, currency: "BRL" }); } catch (e) {}
 }));
-$$("#waFloat, #waKids").forEach(a => a.addEventListener("click", () => { try { if (window.fbq) fbq("track", "Contact"); } catch (e) {} }));
+$$("#waFloat, #waKids, #waFaq").forEach(a => a.addEventListener("click", () => { try { if (window.fbq) fbq("track", "Contact"); } catch (e) {} }));
 
 /* contagem regressiva */
 const end = new Date(CONFIG.prazoUltimoPedido).getTime();
