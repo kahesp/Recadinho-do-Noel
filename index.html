@@ -8,7 +8,23 @@
 <meta name="description" content="Um vídeo do Papai Noel feito só para a sua criança: ele chama pelo nome, fala da idade e das conquistas do ano. Entrega pelo WhatsApp.">
 <meta property="og:title" content="Vídeo personalizado do Papai Noel para sua criança">
 <meta property="og:description" content="O Papai Noel chama sua criança pelo nome. Entrega pelo WhatsApp, a partir de R$ 19,90.">
-<!-- Cole aqui o Meta Pixel e o Google Analytics -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2098507440959868');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2098507440959868&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -363,6 +379,13 @@ $("#waKids").href = wa("Oi! Quero o vídeo do Papai Noel para mais de uma crian�
 
 /* só um vídeo toca por vez */
 $$("video").forEach(v => v.addEventListener("play", () => $$("video").forEach(o => { if (o !== v) o.pause(); })));
+
+/* Meta Pixel: InitiateCheckout ao clicar em comprar */
+$$("[data-plano]").forEach(a => a.addEventListener("click", () => {
+  const k = a.dataset.plano, v = parseFloat(CONFIG.planos[k].preco.replace(",", "."));
+  try { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: k === "especial" ? "Vídeo Especial" : "Vídeo Clássico", value: v, currency: "BRL" }); } catch (e) {}
+}));
+$$("#waFloat, #waKids").forEach(a => a.addEventListener("click", () => { try { if (window.fbq) fbq("track", "Contact"); } catch (e) {} }));
 
 /* contagem regressiva */
 const end = new Date(CONFIG.prazoUltimoPedido).getTime();
